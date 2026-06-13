@@ -1,0 +1,331 @@
+/* --- Modern Tech Theme & Design Tokens --- */
+:root {
+    --primary: #3b82f6;          /* Vivid electric blue */
+    --primary-hover: #2563eb;    /* Deeper cobalt blue */
+    --secondary: #090d16;        /* Ultra-dark workspace background */
+    --surface: #131a26;          /* Charcoal card panel surfaces */
+    --surface-border: #1e293b;   /* Subtle boundary lines */
+    --accent: #10b981;           /* Neon emerald for active alerts/badges */
+    --text-main: #f8fafc;        /* High-contrast crisp white text */
+    --text-muted: #94a3b8;       /* Soft slate grey for secondary reading */
+    --radius-lg: 12px;           /* Curved edges for modern framing */
+    --radius-sm: 6px;            /* Tight corners for inner components */
+    --shadow-glow: 0 10px 30px -10px rgba(59, 130, 246, 0.3); /* Electric ambient shadow */
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); 
+    --primary-color: #1a2a6c;
+    --secondary-color: #b21f1f;
+
+}
+
+/* --- Base Structural Setup --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #c3cfe2;
+    color: black;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Universal Header & Navigation --- */
+header {
+    background-color: white;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--surface-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2rem;
+    color: #10b981;
+}
+.mutual{
+     background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+}
+.logo{
+    background-color: green;
+}
+.logo a {
+    background-color: black;
+    color: var(--text-main);
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+    padding: 0.5rem 0;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+    color: rgb(77, 207, 251);
+}
+
+.cart-icon {
+    position: relative;
+    background-color: var(--surface-border);
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    color: black;
+}
+
+#cart-count {
+    background-color: var(--accent);
+    color: var(--secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+/* --- Main Layout Wrapper --- */
+main {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+    min-height: 75vh;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+}
+
+/* --- Buttons & Inputs --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: white;
+    padding: 0.8rem 1.6rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.btn:hover {
+    background-color: #1a2a6c;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+    border: 1.5px solid var(--surface-border);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color:  #1a2a6c;
+    box-shadow: none;
+}
+
+/* --- High-Impact Hero Section --- */
+.hero {
+    background: white;
+    padding: 5rem 2rem;
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    color: #1a2a6c;
+
+}
+
+/* --- Responsive Layout Grid --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+/* --- Product & Feature Cards --- */
+.card {
+    background-color: white;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.card-img {
+    width: 100%;
+    height: 220px;
+    background: whitesmoke;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: black;
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.card-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.card-price {
+    font-size: 1.6rem;
+    color: black;
+    font-weight: 700;
+    margin: 1.25rem 0;
+    font-feature-settings: "tnum";
+}
+
+/* --- Tables (Specification Blocks & Checkout List) --- */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    background-color: white;
+}
+
+.table th {
+    background-color: var(--surface);
+    color: white;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 1rem;
+    border-bottom: 2px solid var(--surface-border);
+    text-align: left;
+}
+
+.table td {
+    padding: 1.25rem 1rem;
+    border-bottom: 1px solid var(--surface-border);
+    color: black;
+}
+
+.table tr:hover td {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* --- Interactive Forms & Inputs --- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: black;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background-color: var(--surface);
+    border: 1.5px solid var(--surface-border);
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* --- Global Footer --- */
+footer {
+    background-color: rgb(2, 63, 2);
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem;
+    margin-top: 6rem;
+    border-top: 1px solid var(--surface-border);
+    font-size: 0.9rem;
+}
+
+/* --- Responsive Mobile Overrides --- */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 1rem;
+    }
+    .nav-links {
+        gap: 1.25rem;
+        font-size: 0.9rem;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+    main {
+        margin: 1.5rem auto;
+        padding: 0 1rem;
+    }
+}
+::placeholder{
+    color: white;
+}
